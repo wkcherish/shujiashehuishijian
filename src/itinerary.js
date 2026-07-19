@@ -301,7 +301,6 @@ export const itinerary = [
     quote: '把走过的路整理成光，让下一次出发更清楚。',
     tags: ['成果整理', '网页展示', '实践回信'],
     images: [
-      'assets/schedule/schedule.png',
       'assets/photos/soft-cake/02.jpg',
       'assets/photos/songjiang-cloth-1/01.jpg',
       'assets/photos/gfl-ship/04.jpg',
