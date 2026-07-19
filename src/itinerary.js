@@ -244,7 +244,7 @@ export const itinerary = [
   },
   {
     id: 'soft-cake',
-    stop: '12',
+    stop: '13',
     eyebrow: '味觉',
     title: '叶榭软糕',
     date: '7月18日',
@@ -267,7 +267,7 @@ export const itinerary = [
   },
   {
     id: 'tianniu-pillar',
-    stop: '13',
+    stop: '12',
     eyebrow: '地标',
     title: '天牛柱',
     date: '7月17日',
@@ -291,7 +291,7 @@ export const itinerary = [
     stop: '14',
     eyebrow: '收束',
     title: '实验整理',
-    date: '结项阶段',
+    date: '7月19日',
     owner: '王凯',
     accent: '#2d5f45',
     summary:
@@ -306,4 +306,4 @@ export const itinerary = [
       'assets/photos/lab-wrap/03.png',
     ],
   },
-]
+].sort((a, b) => Number(a.stop) - Number(b.stop))
