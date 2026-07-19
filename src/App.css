@@ -130,16 +130,17 @@ main {
 .letter-preview {
   position: absolute;
   z-index: 2;
-  inset: 24% 12% 12%;
+  inset: 20% 14% 7%;
   display: grid;
   align-content: start;
-  gap: 10px;
-  padding: 12% 10% 0;
+  gap: 1.2%;
+  padding: 7% 9% 5%;
   overflow: hidden;
   border-radius: 10px 10px 4px 4px;
   color: #483225;
   background:
-    repeating-linear-gradient(to bottom, transparent 0 22px, rgba(87, 58, 41, 0.16) 22px 23px),
+    linear-gradient(90deg, transparent 0 8%, rgba(184, 75, 59, 0.24) 8% 8.3%, transparent 8.3%),
+    repeating-linear-gradient(to bottom, transparent 0 5.8%, rgba(87, 58, 41, 0.16) 5.8% 6.1%),
     #fff7e7;
   box-shadow: 0 12px 30px rgba(58, 31, 20, 0.24);
   opacity: 0;
@@ -149,21 +150,54 @@ main {
 
 .letter-preview b {
   display: block;
-  max-width: 68%;
-  font-size: clamp(12px, 1.7vw, 18px);
-  line-height: 1.45;
+  max-width: 84%;
+  margin: 2% auto 1%;
+  font-size: clamp(12px, 2vw, 21px);
+  line-height: 1.2;
+  text-align: center;
 }
 
-.letter-preview i {
+.letter-preview small {
+  color: #8c5a3a;
+  font-size: clamp(6px, 0.9vw, 10px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+
+.letter-preview p,
+.letter-preview em {
+  margin: 0;
+  font-size: clamp(6px, 0.85vw, 9px);
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.letter-preview em {
+  color: #805242;
+  font-weight: 800;
+  text-align: right;
+}
+
+.mini-route {
+  display: grid;
+  gap: 0;
+}
+
+.mini-route i {
   display: block;
-  width: 88%;
-  height: 2px;
-  background: rgba(87, 58, 41, 0.22);
+  padding-left: 9%;
+  color: #4f392b;
+  font-size: clamp(5px, 0.76vw, 8px);
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1.14;
 }
 
 .flap,
 .pocket-left,
-.pocket-right {
+.pocket-right,
+.pocket-bottom {
   position: absolute;
   pointer-events: none;
 }
@@ -185,22 +219,29 @@ main {
 
 .hero-clean.is-open .letter-preview {
   opacity: 1;
-  transform: translateY(-18%);
+  transform: translateY(-32%);
 }
 
 .pocket-left,
 .pocket-right {
-  inset: 43% 0 0;
+  inset: 18% 0 0;
   z-index: 6;
-  background: linear-gradient(155deg, #d59055, #f1c98b);
+  background: linear-gradient(155deg, #d59055, #f4cd8e);
 }
 
 .pocket-left {
-  clip-path: polygon(0 0, 52% 54%, 0 100%);
+  clip-path: polygon(0 0, 52% 59%, 0 100%);
 }
 
 .pocket-right {
-  clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+  clip-path: polygon(100% 0, 48% 59%, 100% 100%);
+}
+
+.pocket-bottom {
+  inset: 18% 0 0;
+  z-index: 5;
+  clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+  background: linear-gradient(180deg, #c9824c, #8c633a);
 }
 
 .cover-title {
@@ -247,11 +288,17 @@ main {
   height: clamp(54px, 7vw, 74px);
   place-items: center;
   border-radius: 50%;
-  color: #ffe0a7;
-  background: linear-gradient(145deg, #a7362f, #e25d4f);
+  overflow: hidden;
+  background: #fff7e8;
   box-shadow: 0 14px 28px rgba(93, 25, 20, 0.32);
   transform: translate(-50%, -50%);
   transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .hero-clean.is-open .seal {
@@ -313,17 +360,24 @@ main {
 }
 
 .letter-date {
+  display: flex;
+  height: 40px;
+  align-items: center;
+  justify-content: flex-end;
   color: #8c5a3a;
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  line-height: 40px;
+  line-height: 1;
   text-align: right;
 }
 
 .actual-letter h1 {
   max-width: 760px;
-  margin: 16px 0 24px;
+  height: 200px;
+  margin: 0;
+  display: flex;
+  align-items: center;
   color: #271912;
   font-size: clamp(36px, 6vw, 68px);
   line-height: 1.08;
@@ -333,19 +387,16 @@ main {
 
 .letter-prose {
   margin: 0;
+  min-height: 40px;
   color: #473226;
   font-size: clamp(16px, 2vw, 19px);
   line-height: 40px;
 }
 
-.letter-prose + .letter-prose {
-  margin-top: 8px;
-}
-
 .letter-lines {
   display: grid;
   gap: 0;
-  margin: 24px 0 32px;
+  margin: 0;
 }
 
 .letter-line {
@@ -398,11 +449,12 @@ main {
 }
 
 .closing {
-  margin-top: 16px !important;
+  margin-top: 0 !important;
 }
 
 .signature {
-  margin: 24px 0 0 auto;
+  min-height: 80px;
+  margin: 0 0 0 auto;
   color: #4b2e20;
   font-size: 20px;
   font-weight: 900;
@@ -505,13 +557,13 @@ main {
   display: grid;
   grid-template-columns: minmax(340px, 0.52fr) minmax(0, 1.08fr);
   gap: clamp(28px, 4vw, 56px);
-  align-items: start;
+  align-items: stretch;
 }
 
 .detail-copy {
   position: relative;
   top: auto;
-  align-self: start;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -585,6 +637,7 @@ blockquote {
 .detail-gallery {
   display: grid;
   gap: 18px;
+  align-self: stretch;
 }
 
 .photo-carousel {
@@ -747,6 +800,7 @@ blockquote {
   .detail-copy {
     position: relative;
     top: auto;
+    align-self: auto;
     justify-content: flex-start;
   }
 }
@@ -777,7 +831,12 @@ blockquote {
   }
 
   .letter-date {
+    justify-content: flex-start;
     text-align: left;
+  }
+
+  .actual-letter h1 {
+    height: 160px;
   }
 
   .letter-line {

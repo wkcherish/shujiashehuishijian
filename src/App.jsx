@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ChevronLeft, ChevronRight, Home, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Home, X } from 'lucide-react'
 import './App.css'
 import { itinerary } from './itinerary'
 
@@ -114,19 +114,25 @@ function App() {
             >
               <span className="envelope-shadow" />
               <span className="letter-preview" aria-hidden="true">
+                <small>2026 年夏 · 上海松江</small>
                 <b>给松江非遗的一封实践回信</b>
-                <i />
-                <i />
-                <i />
+                <p>亲爱的读者：我们把这个夏天的走访，写成一封慢慢阅读的信。</p>
+                <span className="mini-route">
+                  {itinerary.map((item) => <i key={item.id}>{item.stop}　{item.title}</i>)}
+                </span>
+                <em>寻迹云间实践团 谨上</em>
               </span>
               <span className="flap" />
               <span className="pocket pocket-left" />
               <span className="pocket pocket-right" />
+              <span className="pocket-bottom" />
               <span className="cover-title">
                 <small>东华大学机械工程学院暑期社会实践</small>
                 <strong>寻迹云间：写给松江非遗的一封信</strong>
               </span>
-              <span className="seal"><Sparkles size={24} /></span>
+              <span className="seal">
+                <img src={asset('assets/brand/donghua-university-logo.png')} alt="东华大学校徽" />
+              </span>
             </motion.button>
           </section>
         </main>
