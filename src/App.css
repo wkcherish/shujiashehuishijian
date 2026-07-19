@@ -130,68 +130,24 @@ main {
 .letter-preview {
   position: absolute;
   z-index: 2;
-  inset: 20% 14% 7%;
-  display: grid;
-  align-content: start;
-  gap: 1.2%;
-  padding: 7% 9% 5%;
+  top: 9%;
+  left: 50%;
+  width: min(56%, 430px);
+  aspect-ratio: 0.988;
+  padding: 0;
   overflow: hidden;
-  border-radius: 10px 10px 4px 4px;
-  color: #483225;
-  background:
-    linear-gradient(90deg, transparent 0 8%, rgba(184, 75, 59, 0.24) 8% 8.3%, transparent 8.3%),
-    repeating-linear-gradient(to bottom, transparent 0 5.8%, rgba(87, 58, 41, 0.16) 5.8% 6.1%),
-    #fff7e7;
+  border-radius: 8px 8px 3px 3px;
+  background: #fff7e7;
   box-shadow: 0 12px 30px rgba(58, 31, 20, 0.24);
   opacity: 0;
-  transform: translateY(20%);
+  transform: translate(-50%, 22%) scale(0.94);
   transition: opacity 0.22s ease 0.18s, transform 0.92s cubic-bezier(0.2, 0.8, 0.2, 1) 0.14s;
 }
 
-.letter-preview b {
-  display: block;
-  max-width: 84%;
-  margin: 2% auto 1%;
-  font-size: clamp(12px, 2vw, 21px);
-  line-height: 1.2;
-  text-align: center;
-}
-
-.letter-preview small {
-  color: #8c5a3a;
-  font-size: clamp(6px, 0.9vw, 10px);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-align: right;
-}
-
-.letter-preview p,
-.letter-preview em {
-  margin: 0;
-  font-size: clamp(6px, 0.85vw, 9px);
-  font-style: normal;
-  line-height: 1.4;
-}
-
-.letter-preview em {
-  color: #805242;
-  font-weight: 800;
-  text-align: right;
-}
-
-.mini-route {
-  display: grid;
-  gap: 0;
-}
-
-.mini-route i {
-  display: block;
-  padding-left: 9%;
-  color: #4f392b;
-  font-size: clamp(5px, 0.76vw, 8px);
-  font-style: normal;
-  font-weight: 800;
-  line-height: 1.14;
+.letter-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .flap,
@@ -219,7 +175,13 @@ main {
 
 .hero-clean.is-open .letter-preview {
   opacity: 1;
-  transform: translateY(-32%);
+  transform: translate(-50%, -18%) scale(1);
+  animation: letter-emerges 0.92s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes letter-emerges {
+  0%, 35% { z-index: 2; }
+  36%, 100% { z-index: 10; }
 }
 
 .pocket-left,

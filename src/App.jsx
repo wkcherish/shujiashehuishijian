@@ -114,13 +114,7 @@ function App() {
             >
               <span className="envelope-shadow" />
               <span className="letter-preview" aria-hidden="true">
-                <small>2026 年夏 · 上海松江</small>
-                <b>给松江非遗的一封实践回信</b>
-                <p>亲爱的读者：我们把这个夏天的走访，写成一封慢慢阅读的信。</p>
-                <span className="mini-route">
-                  {itinerary.map((item) => <i key={item.id}>{item.stop}　{item.title}</i>)}
-                </span>
-                <em>寻迹云间实践团 谨上</em>
+                <img src={asset('assets/preview/open-letter.png')} alt="给松江非遗的一封实践回信" />
               </span>
               <span className="flap" />
               <span className="pocket pocket-left" />
@@ -292,6 +286,14 @@ function PhotoGallery({ item }) {
   useEffect(() => {
     setActiveIndex(0)
   }, [item.id])
+
+  useEffect(() => {
+    if (imageCount < 2 || lightboxIndex !== null) return undefined
+    const timer = window.setInterval(() => {
+      setActiveIndex((value) => (value + 1) % imageCount)
+    }, 3800)
+    return () => window.clearInterval(timer)
+  }, [imageCount, item.id, lightboxIndex])
 
   useEffect(() => {
     if (lightboxIndex === null) return undefined
